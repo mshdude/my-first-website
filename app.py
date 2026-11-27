@@ -8,11 +8,7 @@ import requests
 from flask import Flask, render_template, request, redirect, url_for, session, send_from_directory
 
 app = Flask(__name__)
-app.secret_key = os.environ.get(
-    "SECRET_KEY",
-    "sgc_parham_secret_key_change_me"
-)
-
+app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY")
 ADMIN_PASSWORD = os.environ.get("ADMIN_PASSWORD")
 DATA_FILE = "status_data.json"
 UK_TZ = pytz.timezone("Europe/London")
