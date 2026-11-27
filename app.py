@@ -6,6 +6,8 @@ from datetime import datetime, timedelta
 import pytz
 import requests
 from flask import Flask, render_template, request, redirect, url_for, session, send_from_directory
+import secrets
+print(secrets.token_hex(32))
 
 app = Flask(__name__)
 app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY")
