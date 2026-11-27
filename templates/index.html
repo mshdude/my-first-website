@@ -241,18 +241,17 @@
 
                 <div class="form-group">
                     <label>Tomorrow's Notes</label>
-
-                        <textarea
+                    <textarea
                         name="tomorrow_message"
-                        rows="2"
-                        placeholder="e.g. Delayed start due to fog, will be starting sometime onwards from 11:00.">
-                {{ tomorrow.message }}</textarea>
+                            rows="2"
+                            placeholder="e.g. Delayed start due to fog, will be starting sometime onwards from 11:00.">{{ tomorrow.message }}</textarea>
                 </div>
-            </div>
-            <button type="submit" class="btn" style="width: 100%; padding: 12px;">Save Changes</button>
-        </form>
-    
-    {% endif %}
+                <button type="submit" class="btn" style="width: 100%; padding: 12px;">
+                    Save Changes
+                </button>
+                </form>
+
+                {% endif %}
     
     <script>
         function togglePassword() {
