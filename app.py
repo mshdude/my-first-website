@@ -167,6 +167,8 @@ def get_weather_summary():
         )
 
         r = requests.get(url, timeout=3)
+        r.raise_for_status()
+
         c = r.json().get("current", {})
 
         wind_kt = round(c.get("wind_speed_10m", 0))
@@ -176,37 +178,40 @@ def get_weather_summary():
         rain = c.get("precipitation", 0)
 
         if rain > 0.2:
-            outlook = "Precipitation detected at Parham; visibility and launch operations likely affected."
+            outlook = (
+                "Precipitation detected at Parham. "
+                "Visibility and launch operations may be affected."
+            )
         elif wind_kt > 22:
-            outlook = f"Strong winds ({wind_kt} kt); challenging ground handling and winch/aerotow limits."
+            outlook = (
+                f"Strong winds ({wind_kt} kt). "
+                "Ground handling may be difficult."
+            )
         elif (290 <= wind_dir <= 360 or 0 <= wind_dir <= 40) and wind_kt >= 10:
-            outlook = f"Northerly airflow ({wind_dir}° at {wind_kt} kt) — favourable for South Downs ridge lift."
+            outlook = (
+                f"Northerly airflow ({wind_dir}° at {wind_kt} kt). "
+                "Favourable ridge conditions."
+            )
         elif wind_kt < 8:
-            outlook = f"Light winds ({wind_kt} kt); calm circuit conditions, thermal-dependent soaring."
+            outlook = (
+                f"Light winds ({wind_kt} kt). "
+                "Thermal-dependent soaring."
+            )
         else:
-            outlook = f"Moderate {wind_dir}° breeze at {wind_kt} kt with {clouds}% cloud cover; flyable conditions."
+            outlook = (
+                f"Moderate breeze from {wind_dir}° "
+                f"at {wind_kt} kt."
+            )
 
-        return f"{temp}°C • Wind {wind_kt} kt from {wind_dir}° • {outlook}"
+        return (
+            f"{temp}°C • "
+            f"Wind {wind_kt} kt from {wind_dir}° • "
+            f"{outlook}"
+        )
 
     except Exception:
         return None
-
-        # Gliding ridge & conditions analysis for Parham / South Downs
-        if rain > 0.2:
-            outlook = "Precipitation detected at Parham; visibility and launch operations likely affected."
-        elif wind_kt > 22:
-            outlook = f"Strong winds ({wind_kt} kt); challenging ground handling and winch/aerotow limits."
-        elif (290 <= wind_dir <= 360 or 0 <= wind_dir <= 40) and wind_kt >= 10:
-            outlook = f"Northerly airflow ({wind_dir}° at {wind_kt} kt) — favourable for South Downs ridge lift."
-        elif wind_kt < 8:
-            outlook = f"Light winds ({wind_kt} kt); calm circuit conditions, thermal-dependent soaring."
-        else:
-            outlook = f"Moderate {wind_dir}° breeze at {wind_kt} kt with {clouds}% cloud cover; flyable conditions."
-
-        return f"{temp}°C • Wind {wind_kt} kt from {wind_dir}° • {outlook}"
-    except Exception:
-        return None
-
+        
 @app.route('/background.jpg')
 def background_image():
     for pattern in [
