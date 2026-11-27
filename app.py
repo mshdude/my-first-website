@@ -51,8 +51,8 @@ def github_load():
         if r.status_code == 200:
             content = base64.b64decode(r.json()["content"]).decode("utf-8")
             return json.loads(content)
-    except Exception:
-        pass
+    except Exception as e:
+        logging.exception(e)
     return None
 
 def github_save(data):
@@ -73,8 +73,8 @@ def github_save(data):
         if sha:
             payload["sha"] = sha
         requests.put(url, headers=headers, json=payload, timeout=5)
-    except Exception:
-        pass
+    except Exception as e:
+        logging.exception(e)
 
 def load_data():
     data = github_load()
