@@ -13,7 +13,7 @@ app.secret_key = os.environ.get(
     "sgc_parham_secret_key_change_me"
 )
 
-ADMIN_PASSWORD = "jox@parham26!"
+ADMIN_PASSWORD = os.environ.get("ADMIN_PASSWORD")
 DATA_FILE = "status_data.json"
 UK_TZ = pytz.timezone("Europe/London")
 
