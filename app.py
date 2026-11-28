@@ -128,13 +128,14 @@ def load_data():
     if not data:
         now_uk = datetime.now(UK_TZ)
         data = {
-    "current": {
-        "status": "Closed",
-        "color": "#dc2626",
-        "message": "Out of flying hours (17:00 onwards)",
-        "updated_at": now_uk.strftime("%a %d %b %Y at %H:%M"),
-        "iso_time": now_uk.isoformat()
-    },
+            "current": {
+            "status": "No admin update yet",
+            "color": "#475569",
+            "message": "Awaiting today's flying decision.",
+            "updated_at": "",
+            "iso_time": now_uk.isoformat(),
+            "operating_date": now_uk.strftime("%Y-%m-%d")
+            },
     "tomorrow": {
         "status": "Not yet published",
         "color": "#475569",
