@@ -196,7 +196,7 @@ if now_uk >= today_5pm and last_dt < today_5pm:
             "message": "",
             "updated_at": now_uk.strftime("%a %d %b %Y at %H:%M")
         }
-    return data
+return data
 
 def save_data(data):
     cutoff = datetime.now(UK_TZ) - timedelta(days=14)
