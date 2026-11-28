@@ -144,36 +144,50 @@ def load_data():
     "history": []
     }
 
-    # AUTOMATIC 5:00 PM (17:00) DAILY CLOSURE CHECK
-    now_uk = datetime.now(UK_TZ)
-    today_5pm = now_uk.replace(hour=17, minute=0, second=0, microsecond=0)
-    last_iso = data.get("current", {}).get("iso_time", "")
+    today_str = now_uk.strftime("%Y-%m-%d")
 
-    try:
-        last_dt = datetime.fromisoformat(last_iso)
-    except Exception:
-        last_dt = now_uk - timedelta(days=1)
+if data.get("current", {}).get("operating_date") != today_str:
+    data = rollover_new_day(data)
+    save_data(data)
 
-    # If it is currently 17:00 or later today, and the last update happened BEFORE 17:00 today:
-    if now_uk >= today_5pm and last_dt < today_5pm:
-        if data["current"].get("status") != "Closed":
-            formatted_5pm = today_5pm.strftime("%a %d %b %Y at 17:00")
-            closed_state = {
-                "status": "Closed",
-                "color": "#dc2626",
-                "message": "Flying operations concluded for the day (Automatic 5:00 PM closure).",
-                "updated_at": formatted_5pm,
-                "iso_time": today_5pm.isoformat()
-            }
-            data["current"] = closed_state
-            data["history"].insert(0, {
-                "status": "Closed",
-                "color": "#dc2626",
-                "message": "Automatic 5:00 PM daily closure.",
-                "timestamp": formatted_5pm,
-                "iso_time": today_5pm.isoformat()
-            })
-            save_data(data)
+today_5pm = now_uk.replace(
+    hour=17,
+    minute=0,
+    second=0,
+    microsecond=0
+)
+
+last_iso = data.get("current", {}).get("iso_time", "")
+
+try:
+    last_dt = datetime.fromisoformat(last_iso)
+except Exception:
+    last_dt = now_uk - timedelta(days=1)
+
+if now_uk >= today_5pm and last_dt < today_5pm:
+
+    if data["current"].get("status") != "Closed":
+
+        data["current"]["status"] = "Closed"
+        data["current"]["color"] = "#dc2626"
+        data["current"]["message"] = (
+            "Flying operations concluded for the day."
+        )
+
+        # IMPORTANT:
+        # do NOT touch updated_at
+
+        data["current"]["iso_time"] = today_5pm.isoformat()
+
+        data["history"].insert(0, {
+            "status": "Closed",
+            "color": "#dc2626",
+            "message": "Automatic 5:00 PM daily closure.",
+            "timestamp": today_5pm.strftime("%a %d %b %Y at %H:%M"),
+            "iso_time": today_5pm.isoformat()
+        })
+
+        save_data(data)
     if "tomorrow" not in data:
         data["tomorrow"] = {
             "status": "Not yet published",
