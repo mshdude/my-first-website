@@ -74,6 +74,48 @@ def github_save(data):
     except Exception as e:
         logging.exception(e)
 
+def rollover_new_day(data):
+    now_uk = datetime.now(UK_TZ)
+
+    tom = data.get("tomorrow", {})
+    tom_status = tom.get("status", "Not yet published")
+
+    if tom_status in ["Planned Open", "Likely Open"]:
+        current_status = "Open"
+        current_color = "#16a34a"
+        current_message = tom.get("message", "")
+
+    elif tom_status in ["Tomorrow's Flying Cancelled", "Planned Closed"]:
+        current_status = "Closed"
+        current_color = "#dc2626"
+        current_message = tom.get("message", "")
+
+    else:
+        current_status = "No admin update yet"
+        current_color = "#475569"
+        current_message = "Awaiting today's flying decision."
+
+    # Preserve the last admin update timestamp
+    last_admin_update = tom.get("updated_at", "")
+
+    data["current"] = {
+        "status": current_status,
+        "color": current_color,
+        "message": current_message,
+        "updated_at": last_admin_update,
+        "iso_time": now_uk.isoformat(),
+        "operating_date": now_uk.strftime("%Y-%m-%d")
+    }
+
+    data["tomorrow"] = {
+        "status": "Not yet published",
+        "color": "#475569",
+        "message": "",
+        "updated_at": ""
+    }
+
+    return data
+
 def load_data():
     data = github_load()
     if not data and os.path.exists(DATA_FILE):
