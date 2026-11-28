@@ -333,8 +333,9 @@ def admin():
             "color": color,
             "message": custom_msg,
             "updated_at": formatted_time,
-            "iso_time": now_uk.isoformat()
-        }
+            "iso_time": now_uk.isoformat(),
+            "operating_date": now_uk.strftime("%Y-%m-%d")
+            }
 
         data["current"] = new_status
         tom_title, tom_color = TOMORROW_MODES.get(
