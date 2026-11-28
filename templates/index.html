@@ -155,9 +155,11 @@
         {% if page == "public" %}
         <div class="public-view">
             <div class="club-name">Southdown Gliding Club (Parham Airfield)</div>
+            {% if state.updated_at %}
             <div class="last-updated">
-                Status for {{ today_label }}
+                Last updated: {{ state.updated_at }}
             </div>
+            {% endif %}
             <div class="status-badge">{{ state.status }}</div>
             {% if state.message %}
             <p class="status-message">{{ state.message }}</p>
