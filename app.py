@@ -117,7 +117,10 @@ def rollover_new_day(data):
     return data
 
 def load_data():
+    now_uk = datetime.now(UK_TZ)
+
     data = github_load()
+
     if not data and os.path.exists(DATA_FILE):
         try:
             with open(DATA_FILE, "r") as f:
@@ -126,78 +129,79 @@ def load_data():
             data = None
 
     if not data:
-        now_uk = datetime.now(UK_TZ)
         data = {
             "current": {
-            "status": "No admin update yet",
-            "color": "#475569",
-            "message": "Awaiting today's flying decision.",
-            "updated_at": "",
-            "iso_time": now_uk.isoformat(),
-            "operating_date": now_uk.strftime("%Y-%m-%d")
+                "status": "No admin update yet",
+                "color": "#475569",
+                "message": "Awaiting today's flying decision.",
+                "updated_at": "",
+                "iso_time": now_uk.isoformat(),
+                "operating_date": now_uk.strftime("%Y-%m-%d")
             },
-    "tomorrow": {
-        "status": "Not yet published",
-        "color": "#475569",
-        "message": "",
-        "updated_at": now_uk.strftime("%a %d %b %Y at %H:%M")
-    },
-    "history": []
-    }
+            "tomorrow": {
+                "status": "Not yet published",
+                "color": "#475569",
+                "message": "",
+                "updated_at": now_uk.strftime("%a %d %b %Y at %H:%M")
+            },
+            "history": []
+        }
 
     today_str = now_uk.strftime("%Y-%m-%d")
 
-if data.get("current", {}).get("operating_date") != today_str:
-    data = rollover_new_day(data)
-    save_data(data)
-
-today_5pm = now_uk.replace(
-    hour=17,
-    minute=0,
-    second=0,
-    microsecond=0
-)
-
-last_iso = data.get("current", {}).get("iso_time", "")
-
-try:
-    last_dt = datetime.fromisoformat(last_iso)
-except Exception:
-    last_dt = now_uk - timedelta(days=1)
-
-if now_uk >= today_5pm and last_dt < today_5pm:
-
-    if data["current"].get("status") != "Closed":
-
-        data["current"]["status"] = "Closed"
-        data["current"]["color"] = "#dc2626"
-        data["current"]["message"] = (
-            "Flying operations concluded for the day."
-        )
-
-        # IMPORTANT:
-        # do NOT touch updated_at
-
-        data["current"]["iso_time"] = today_5pm.isoformat()
-
-        data["history"].insert(0, {
-            "status": "Closed",
-            "color": "#dc2626",
-            "message": "Automatic 5:00 PM daily closure.",
-            "timestamp": today_5pm.strftime("%a %d %b %Y at %H:%M"),
-            "iso_time": today_5pm.isoformat()
-        })
-
+    if data.get("current", {}).get("operating_date") != today_str:
+        data = rollover_new_day(data)
         save_data(data)
-    if "tomorrow" not in data:
-        data["tomorrow"] = {
-            "status": "Not yet published",
-            "color": "#475569",
-            "message": "",
-            "updated_at": now_uk.strftime("%a %d %b %Y at %H:%M")
-        }
-            return data
 
+    today_5pm = now_uk.replace(
+        hour=17,
+        minute=0,
+        second=0,
+        microsecond=0
+    )
+
+    last_iso = data.get("current", {}).get("iso_time", "")
+
+    try:
+        last_dt = datetime.fromisoformat(last_iso)
+    except Exception:
+        last_dt = now_uk - timedelta(days=1)
+
+    if now_uk >= today_5pm and last_dt < today_5pm:
+
+        if data["current"].get("status") != "Closed":
+
+            data["current"]["status"] = "Closed"
+            data["current"]["color"] = "#dc2626"
+            data["current"]["message"] = (
+                "Flying operations concluded for the day."
+            )
+
+            # IMPORTANT:
+            # do NOT touch updated_at
+
+            data["current"]["iso_time"] = today_5pm.isoformat()
+
+            data["history"].insert(0, {
+                "status": "Closed",
+                "color": "#dc2626",
+                "message": "Automatic 5:00 PM daily closure.",
+                "timestamp": today_5pm.strftime("%a %d %b %Y at %H:%M"),
+                "iso_time": today_5pm.isoformat()
+            })
+
+            save_data(data)
+
+        if "tomorrow" not in data:
+            data["tomorrow"] = {
+                "status": "Not yet published",
+                "color": "#475569",
+                "message": "",
+                "updated_at": now_uk.strftime("%a %d %b %Y at %H:%M")
+            }
+
+    return data
+    
 def save_data(data):
     cutoff = datetime.now(UK_TZ) - timedelta(days=14)
     filtered_history = []
