@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SGC Airfield Status</title>
+    <title>BRGC Airfield Status</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -154,7 +154,7 @@
     <div class="card">
         {% if page == "public" %}
         <div class="public-view">
-            <div class="club-name">Southdown Gliding Club (Parham Airfield)</div>
+            <div class="club-name">Bognor Regis Gliding Club(LEC Airfield)</div>
             {% if state.updated_at %}
             <div class="last-updated">
                 Last updated: {{ state.updated_at }}
@@ -219,7 +219,7 @@
             </div>
             <div class="form-group">
                 <label>Notes</label>
-                <textarea name="message" rows="2" placeholder="e.g. Northerly winds, ridge looking promising, however fog delaying flying. XC Day.">{{ state.message }}</textarea>
+                <textarea name="message" rows="2" placeholder="e.g. Northerly winds, however fog delaying flying. XC Day.">{{ state.message }}</textarea>
             </div>
                 <hr style="margin:20px 0;border:0;border-top:1px solid rgba(255,255,255,0.15);">
 
