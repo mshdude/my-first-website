@@ -28,7 +28,7 @@ STATUS_MODES = {
     "delayed": ("Delayed start", "#d97706"),                                 
     "finished_early": ("Finished early", "#dc2626"),                         
     "closed_notice": ("Closed until further notice", "#dc2626"),             
-    "closed": ("Closed", "#dc2626")
+    "closed": ("Closed", "#dc2626"),
     "custom": ("Custom", "475569")
 }
 TOMORROW_MODES = {
