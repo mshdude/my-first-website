@@ -21,14 +21,15 @@ GITHUB_TOKEN = os.environ.get("GITHUB_TOKEN", "").strip()
 GITHUB_REPO = os.environ.get("GITHUB_REPO", "").strip()
 
 STATUS_MODES = {
-    "open": ("Open", "#16a34a"),                                             # Green
-    "open_winch": ("Open - winch only", "#16a34a"),                          # Green
-    "open_xc": ("Open for cross country", "#16a34a"),                        # Green
-    "weather_hold": ("Weather Hold - Awaiting Clearance", "#eab308"),        # Yellow
-    "delayed": ("Delayed start", "#d97706"),                                 # Amber
-    "finished_early": ("Finished early", "#dc2626"),                         # Red
-    "closed_notice": ("Closed until further notice", "#dc2626"),             # Red
-    "closed": ("Closed", "#dc2626")                                          # Red
+    "open": ("Open", "#16a34a"),                                             
+    "open_winch": ("Open - winch only", "#16a34a"),                          
+    "open_xc": ("Open for cross country", "#16a34a"),                        
+    "weather_hold": ("Weather Hold - Awaiting Clearance", "#eab308"),        
+    "delayed": ("Delayed start", "#d97706"),                                 
+    "finished_early": ("Finished early", "#dc2626"),                         
+    "closed_notice": ("Closed until further notice", "#dc2626"),             
+    "closed": ("Closed", "#dc2626")
+    "custom": ("Custom", "475569")
 }
 TOMORROW_MODES = {
     "planned_open": ("Planned Open", "#16a34a"),
