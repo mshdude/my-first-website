@@ -260,6 +260,30 @@
             var box = document.getElementById("passwordGate");
             box.style.display = (box.style.display === "none" || box.style.display === "") ? "block" : "none";
         }
+
+        function toggleCustomHelp() {
+            const select = document.querySelector('select[name="status_choice"]');
+            const notes = document.querySelector('textarea[name="message"]');
+
+            if (!select || !notes) return;
+
+            if (select.value === 'custom') {
+                notes.placeholder =
+                    "e.g. Winch unavailable due to maintenance. Tug flying only.";
+            } else {
+                notes.placeholder =
+                    "e.g. Northerly winds, however fog delaying flying. XC Day.";
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const select = document.querySelector('select[name="status_choice"]');
+
+            if (select) {
+                select.addEventListener('change', toggleCustomHelp);
+                toggleCustomHelp();
+            }
+        });
     </script>
 </body>
 </html>
