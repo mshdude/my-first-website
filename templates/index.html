@@ -207,16 +207,25 @@
             </div>
         </div>
         <form method="POST">
-            <div class="form-group">
-                <label>Set New Status</label>
-                <select name="status_choice">
-                    {% for key, val in modes.items() %}
-                        <option value="{{ key }}" {% if val[0] == state.status %}selected{% endif %}>
-                            {{ val[0] }}
-                        </option>
-                    {% endfor %}
-                </select>
-            </div>
+        <div class="form-group">
+            <label>Set New Status</label>
+
+            <select name="status_choice" id="status_choice">
+                {% for key, val in modes.items() %}
+                    <option value="{{ key }}" {% if val[0] == state.status %}selected{% endif %}>
+                        {{ val[0] }}
+                    </option>
+                {% endfor %}
+            </select>
+
+            <textarea
+                id="custom_status_box"
+                name="custom_status"
+                rows="2"
+                placeholder="e.g. Northerly winds delaying launches."
+                style="display:none; margin-top:10px;"
+            ></textarea>
+        </div>
             <div class="form-group">
                 <label>Notes</label>
                 <textarea name="message" rows="2" placeholder="e.g. Northerly winds, however fog delaying flying. XC Day.">{{ state.message }}</textarea>
