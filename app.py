@@ -329,6 +329,11 @@ def admin():
         tomorrow_key = request.form.get('tomorrow_status')
         tomorrow_msg = request.form.get('tomorrow_message', '').strip()
         title, color = STATUS_MODES.get(mode_key, ("Open", "#16a34a"))
+        if mode_key == "custom":
+            custom_status = request.form.get("custom_status", "").strip()
+
+            if custom_status:
+                title = custom_status
 
         now_uk = datetime.now(UK_TZ)
         formatted_time = now_uk.strftime("%a %d %b %Y at %H:%M")
