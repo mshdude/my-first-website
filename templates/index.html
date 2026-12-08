@@ -270,18 +270,16 @@
             box.style.display = (box.style.display === "none" || box.style.display === "") ? "block" : "none";
         }
 
-        function toggleCustomHelp() {
-            const select = document.querySelector('select[name="status_choice"]');
-            const notes = document.querySelector('textarea[name="message"]');
+        function toggleCustomStatus() {
+            const select = document.getElementById("status_choice");
+            const customBox = document.getElementById("custom_status_box");
 
-            if (!select || !notes) return;
+            if (!select || !customBox) return;
 
-            if (select.value === 'custom') {
-                notes.placeholder =
-                    "e.g. Winch unavailable due to maintenance. Tug flying only.";
+            if (select.value === "custom") {
+                customBox.style.display = "block";
             } else {
-                notes.placeholder =
-                    "e.g. Northerly winds, however fog delaying flying. XC Day.";
+                customBox.style.display = "none";
             }
         }
 
