@@ -310,7 +310,7 @@ def home():
     state=data["current"],
     tomorrow=data["tomorrow"],
     today_label=datetime.now(UK_TZ).strftime("%A %d %B %Y"),
-    tomorrow_label=(datetime.now(UK_TZ) + timedelta(days=1)).strftime("%A %d %B %Y"),
+    tomorrow_label=(datetime.now(UK_TZ) + timedelta(days=1)).strftime("Tomorrow (%d/%m/%y)"),
     weather=weather_brief,
     error=login_error
     )
